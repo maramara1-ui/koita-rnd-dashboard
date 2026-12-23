@@ -51,9 +51,9 @@
   var logRnd = D.logs.filter(function (l) { return l.fitShort === 'R&D 인정 유력'; }).length;
 
   var KPIS = [
-    { label: '기존 연구노트', value: '11', unit: '건', sub: '2026-06-15 ~ 12-11 · 증빙 95건', tab: 'notes', accent: '#1d5bd7' },
-    { label: 'R&D 인정 유력 (단톡방)', value: String(logRnd), unit: '건', sub: 'AI 단톡방 로그 47건 중', tab: 'logs', accent: '#157a5a', logFit: 'R&D 인정 유력' },
-    { label: '누락 R&D 후보', value: '12', unit: '건', sub: '높음 ' + candHigh + ' · 보통 ' + candMid, tab: 'candidates', accent: '#b45309' },
+    { label: '기존 연구노트', value: String(D.notes.length), unit: '건', sub: '2026-06-15 ~ 12-11 · 증빙 95건', tab: 'notes', accent: '#1d5bd7' },
+    { label: 'R&D 인정 유력 (단톡방)', value: String(logRnd), unit: '건', sub: 'AI 단톡방 로그 ' + D.logs.length + '건 중', tab: 'logs', accent: '#157a5a', logFit: 'R&D 인정 유력' },
+    { label: '누락 R&D 후보', value: String(D.candidates.length), unit: '건', sub: '높음 ' + candHigh + ' · 보통 ' + candMid, tab: 'candidates', accent: '#b45309' },
     { label: '적합도 보완필요 (숏폼)', value: String(lowNotes), unit: '건', sub: '숏폼 홍보영상 노트 4건', tab: 'notes', accent: '#b4362b', noteFit: '보완필요' },
     { label: '다음 법정의무', value: '2027-04', unit: '활동조사', sub: '온라인 연구개발활동조사 · 매년 4월경', tab: 'schedule', accent: '#123a6b', isText: true }
   ];
@@ -258,7 +258,7 @@
       { label: '보완필요 ' + lowNotes + '건', value: '', color: COLORS.low }
     ]);
 
-    // ② 단톡방 47건 KOITA 적합도 (doughnut)
+    // ② 단톡방 KOITA 적합도 (doughnut)
     var logFitCanvas = document.getElementById('chartLogFit');
     var logFitKeys = ['R&D 인정 유력', '참고·내부 교육·도구', '홍보·단순 콘텐츠'];
     var logFitCounts = logFitKeys.map(function (k) { return D.logs.filter(function (l) { return l.fitShort === k; }).length; });
@@ -297,7 +297,7 @@
       return { label: FIT_LOG_MARK[k] + ' ' + k, value: logFitCounts[i] + '건 · ' + pct + '%', color: logFitColors[i] };
     }));
 
-    // ②-b 단톡방 47건 과제 분류 (horizontal bar)
+    // ②-b 단톡방 과제 분류 (horizontal bar)
     var catCanvas = document.getElementById('chartLogCat');
     var catCounts = D.categories.map(function (c) { return D.logs.filter(function (l) { return l.category === c.name; }).length; });
     var catColors = D.categories.map(function (c) {
