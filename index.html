@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>칠갑농산 KOITA 연구개발전담부서 대시보드</title>
+<meta name="description" content="칠갑농산(주) KOITA 연구개발전담부서 관리대장 — 연구개발노트 11건, AI 단톡방 로그 47건, 누락 R&D 후보 12건, 연간 의무·일정 (기준일 2026-12-23)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2748'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' text-anchor='middle' fill='%23ffffff'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-text">
+        <p class="eyebrow">KOITA 연구개발전담부서 관리대장 · 2026</p>
+        <h1>칠갑농산 KOITA 연구개발전담부서 대시보드</h1>
+        <div class="header-meta">
+          <span class="meta-item"><span class="meta-label">기준일</span><strong>2026-12-23</strong></span>
+          <span class="meta-item"><span class="meta-label">등록 연구원</span><strong>유연주 대리 (1인)</strong></span>
+          <span class="meta-item"><span class="meta-label">대표 관리</span><strong>이영주 대표이사</strong></span>
+        </div>
+      </div>
+    </div>
+    <nav class="header-links" aria-label="원본 자료 바로가기">
+      <a class="link-btn" id="linkDrive" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.7 3h8.6l5.7 9.9-4.3 7.5H6.3L2 12.9 7.7 3zm1.5 1.8L4.4 12.9l2.4 4.2h3.5L8 13.6l3.6-6.3-2.4-2.5zm5.9.1l-3.9 6.8 2.5 4.4h3.2l2.5-4.4-4.3-6.8z"/></svg>
+        <span>드라이브</span>
+      </a>
+      <a class="link-btn" id="linkSheet" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14a1 1 0 011 1v16a1 1 0 01-1 1H5a1 1 0 01-1-1V4a1 1 0 011-1zm1 2v4h12V5H6zm0 6v3h5v-3H6zm7 0v3h5v-3h-5zm-7 5v3h5v-3H6zm7 0v3h5v-3h-5z"/></svg>
+        <span>관리대장 시트</span>
+      </a>
+      <a class="link-btn" id="linkPdf" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v14a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm7 1.5V8h4.5L13 3.5zM8 12v1.6h1.6c1 0 1.7.6 1.7 1.6s-.7 1.6-1.7 1.6H9.3V19H8v-7h0zm1.3 1.3v1.9h.3c.4 0 .6-.3.6-.9 0-.7-.2-1-.6-1h-.3zM12.5 12H14c1.4 0 2.3 1.2 2.3 3.5S15.4 19 14 19h-1.5v-7zm1.3 1.3v4.4h.2c.6 0 .9-.7.9-2.2s-.3-2.2-.9-2.2h-.2z"/></svg>
+        <span>종합현황 PDF</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<div class="page">
+
+  <section class="kpi-grid" id="kpiGrid" aria-label="핵심 지표"></section>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="대시보드 구역">
+      <button class="tab is-active" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">전체 현황</button>
+      <button class="tab" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" data-tab="notes">연구개발노트 <span class="tab-count">11</span></button>
+      <button class="tab" role="tab" id="tab-logs" aria-controls="panel-logs" aria-selected="false" data-tab="logs">AI 단톡방 로그 <span class="tab-count">47</span></button>
+      <button class="tab" role="tab" id="tab-candidates" aria-controls="panel-candidates" aria-selected="false" data-tab="candidates">누락 R&amp;D 후보 <span class="tab-count">12</span></button>
+      <button class="tab" role="tab" id="tab-schedule" aria-controls="panel-schedule" aria-selected="false" data-tab="schedule">연간 의무·일정 <span class="tab-count">9</span></button>
+    </nav>
+  </div>
+
+  <main id="main">
+
+    <!-- 1. 전체 현황 -->
+    <section class="panel is-active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">OVERVIEW</p>
+          <h2>2026년 연구개발전담부서 전체 현황</h2>
+          <p class="panel-sub">기존 연구노트 11건과 AI 연구소 단톡방 로그 47건의 적합도·분야 분포, 그리고 KOITA 사후점검 관점의 보완 포인트입니다.</p>
+        </div>
+      </div>
+
+      <div class="quick-actions" aria-label="즉시 할 일">
+        <div class="qa-title">
+          <span class="qa-badge">즉시 할 일</span>
+          <h3>2026-12-23 기준 우선 착수 4가지</h3>
+        </div>
+        <ol class="qa-list">
+          <li><span class="qa-num">1</span><span>KOITA 인정서·등록 연구원 명단 <strong>원본 사본 확보</strong></span></li>
+          <li><span class="qa-num">2</span><span><strong>2027년 4월</strong> 온라인 연구개발활동조사 일정·수신처 확인</span></li>
+          <li><span class="qa-num">3</span><span>숏폼 4건 <strong>기술 관점 재서술</strong>(프롬프트 엔지니어링·워크플로우 검증)</span></li>
+          <li><span class="qa-num">4</span><span><strong>월간 연구노트 검수 체계</strong> 가동(대표 월 5분 검수)</span></li>
+        </ol>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3><span class="chart-no">①</span> 기존 연구노트 11건 · 분야별 적합도</h3>
+            <p>3대 분야 × KOITA 적합도(자체 진단)</p>
+          </div>
+          <div class="chart-box chart-box--bar"><canvas id="chartNotesFit" aria-label="기존 연구노트 11건 분야별 적합도 막대 차트" role="img"></canvas></div>
+          <div class="legend" id="legendNotesFit"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3><span class="chart-no">②</span> AI 단톡방 47건 · KOITA 적합도</h3>
+            <p>① R&amp;D 인정 유력 / ② 참고·내부 교육·도구 / ③ 홍보·단순 콘텐츠</p>
+          </div>
+          <div class="chart-box chart-box--donut"><canvas id="chartLogFit" aria-label="AI 단톡방 47건 KOITA 적합도 도넛 차트" role="img"></canvas></div>
+          <div class="legend legend--stack" id="legendLogFit"></div>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3><span class="chart-no">②-b</span> AI 단톡방 47건 · 과제 분류</h3>
+            <p>과제 분류별 건수 (총 47건)</p>
+          </div>
+          <div class="chart-box chart-box--hbar"><canvas id="chartLogCat" aria-label="AI 단톡방 47건 과제 분류 막대 차트" role="img"></canvas></div>
+        </article>
+      </div>
+
+      <div class="section-head">
+        <h3>3대 분야별 현황</h3>
+        <p>노트 11건 · 증빙 95건(총 106개 파일) · 2026-06-15 ~ 12-11</p>
+      </div>
+      <div class="fields-grid" id="fieldsGrid"></div>
+
+      <div class="section-head">
+        <h3>KOITA 사후점검 핵심 보완 포인트</h3>
+        <p>종합현황보고서 4장 · 객관 진단 7가지</p>
+      </div>
+      <div class="points-list" id="pointsList"></div>
+    </section>
+
+    <!-- 2. 연구개발노트 -->
+    <section class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" data-panel="notes" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">RESEARCH NOTES</p>
+          <h2>연구개발노트 <span class="accent">11건</span></h2>
+          <p class="panel-sub">2026-06-15 ~ 2026-12-11 · 참여연구원 전 건 유연주 대리 · 증빙 95건(총 106개 파일)</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chip-group" id="noteFitChips" role="group" aria-label="적합도 필터"></div>
+        <div class="view-toggle" id="noteViewToggle" role="group" aria-label="보기 방식">
+          <button class="view-btn is-active" data-view="card" aria-pressed="true">카드</button>
+          <button class="view-btn" data-view="table" aria-pressed="false">표</button>
+        </div>
+      </div>
+      <div class="result-bar"><span id="notesCount"></span></div>
+      <div id="notesContent"></div>
+    </section>
+
+    <!-- 3. AI 단톡방 로그 -->
+    <section class="panel" id="panel-logs" role="tabpanel" aria-labelledby="tab-logs" data-panel="logs" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">AI GROUP CHAT LOG</p>
+          <h2>AI 단톡방 과제 반영 로그 <span class="accent">47건</span></h2>
+          <p class="panel-sub">카카오톡 '칠갑농산 ai 연구소 36' 2026-03-10 ~ 2026-12-23 · 1,121줄 · 419개 메시지 전수 분석</p>
+        </div>
+      </div>
+
+      <div class="toolbar toolbar--logs">
+        <div class="chip-group" id="logFitChips" role="group" aria-label="KOITA 적합도 필터"></div>
+        <div class="filter-select">
+          <label for="logCatSelect">과제 분류</label>
+          <select id="logCatSelect"></select>
+        </div>
+        <div class="search-box">
+          <label class="sr-only" for="logSearch">로그 검색</label>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 015.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1110.5 3zm0 2a5.5 5.5 0 100 11 5.5 5.5 0 000-11z"/></svg>
+          <input type="search" id="logSearch" placeholder="내용·발언자·산출물 실시간 검색" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+      <div class="result-bar">
+        <span id="logsCount"></span>
+        <button class="text-btn" id="logReset" type="button">필터 초기화</button>
+      </div>
+      <div class="log-head" aria-hidden="true">
+        <span>No</span><span>날짜</span><span>제안자·발언자</span><span>내용 요약 (과제·결과)</span><span>과제 분류</span><span>KOITA 적합도</span><span></span>
+      </div>
+      <div id="logsContent" class="logs-list"></div>
+    </section>
+
+    <!-- 4. 누락 R&D 후보 -->
+    <section class="panel" id="panel-candidates" role="tabpanel" aria-labelledby="tab-candidates" data-panel="candidates" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">MISSING R&amp;D CANDIDATES</p>
+          <h2>누락 R&amp;D 실적 후보 <span class="accent">12건</span></h2>
+          <p class="panel-sub">단톡방에는 있으나 11건 연구노트에 아직 반영되지 않은 과제 · 담당자 확인 후 보완 연구노트 편입 검토</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chip-group" id="candFitChips" role="group" aria-label="적합도 필터"></div>
+      </div>
+      <div class="result-bar"><span id="candsCount"></span></div>
+      <div id="candsContent"></div>
+    </section>
+
+    <!-- 5. 연간 의무·일정 -->
+    <section class="panel" id="panel-schedule" role="tabpanel" aria-labelledby="tab-schedule" data-panel="schedule" hidden>
+      <div class="panel-head">
+        <div>
+          <p class="panel-kicker">ANNUAL OBLIGATIONS &amp; SCHEDULE</p>
+          <h2>연간 의무·일정 체크 <span class="accent">9개 항목</span></h2>
+          <p class="panel-sub">KOITA 연구개발전담부서 연간 관리 항목과 2027년 상반기 로드맵 (2026-12-23 기준)</p>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h3>2027년 상반기 로드맵</h3>
+        <p>구체적 조사 기간·제출 양식은 2027년 KOITA 안내메일 확인 필요</p>
+      </div>
+      <div class="roadmap" id="roadmap"></div>
+
+      <div class="section-head">
+        <h3>연간 의무·일정 체크 9개 항목</h3>
+        <p>2026년 처리 상태와 다음 일정(2027)</p>
+      </div>
+      <div class="checks-list" id="checksList"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-strong">칠갑농산(주) KOITA 연구개발전담부서 대시보드</p>
+        <p>자료 기준: KOITA_연구개발전담부서_관리대장_261223.xlsx (5개 시트 전수) · KOITA_연구개발전담부서_종합현황보고서_261223.pdf · 2026-12-23</p>
+      </div>
+      <div class="footer-right">
+        <a id="linkDrive2" href="#" target="_blank" rel="noopener noreferrer">드라이브 폴더 ↗</a>
+        <a id="linkSheet2" href="#" target="_blank" rel="noopener noreferrer">관리대장 시트 ↗</a>
+        <a id="linkPdf2" href="#" target="_blank" rel="noopener noreferrer">종합현황 보고서 PDF ↗</a>
+      </div>
+    </div>
+    <p class="footer-note">본 페이지는 대시보드 표시용으로, 계정 인증정보·연락처·개인 이메일을 포함하지 않습니다. 미확인 사항은 원문과 동일하게 '확인 필요'로 표기했습니다.</p>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
