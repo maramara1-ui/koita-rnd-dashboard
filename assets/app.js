@@ -36,6 +36,33 @@
     navy: '#0d2748', blue: '#1d5bd7', blue2: '#3b78e7', blue3: '#7fa7e6', gray: '#94a3b8', orange: '#d97706'
   };
 
+  /* ---------------- theme (light / dark) ---------------- */
+  var darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function isDarkTheme() { return !!(darkQuery && darkQuery.matches); }
+  function themeNavy() { return isDarkTheme() ? '#8fa9e6' : COLORS.navy; }
+  function logCatColors() {
+    return D.categories.map(function (c) {
+      if (c.name.indexOf('내부 교육') >= 0) return COLORS.gray;
+      if (c.name.indexOf('홍보') >= 0) return COLORS.orange;
+      if (c.name.indexOf('대시보드') >= 0) return themeNavy();
+      if (c.name.indexOf('정보 추출') >= 0) return COLORS.blue;
+      if (c.name.indexOf('데이터 분석') >= 0) return COLORS.blue2;
+      return COLORS.blue3;
+    });
+  }
+  function chartTheme() {
+    return isDarkTheme() ? {
+      tick: '#93a4bd', grid: 'rgba(147, 164, 189, .14)', label: '#dbe6f6',
+      valueLabel: '#e6eefb', stackedLabel: '#ffffff', centerTitle: '#f2f7ff', centerSub: '#93a4bd',
+      doughnutBorder: '#121b2c', tooltipBg: '#1c2b44'
+    } : {
+      tick: '#66758c', grid: '#edf1f7', label: '#142238',
+      valueLabel: '#12305a', stackedLabel: '#ffffff', centerTitle: '#0d2748', centerSub: '#66758c',
+      doughnutBorder: '#ffffff', tooltipBg: '#0d2748'
+    };
+  }
+  var TH = chartTheme();
+
   /* ---------------- links ---------------- */
   [['linkDrive', D.links.drive], ['linkDrive2', D.links.drive], ['linkSheet', D.links.sheet], ['linkSheet2', D.links.sheet], ['linkPdf', D.links.pdf], ['linkPdf2', D.links.pdf]].forEach(function (pair) {
     var el = document.getElementById(pair[0]);
@@ -141,13 +168,13 @@
           if (isStack) {
             var w = Math.abs(bar.x - bar.base);
             if (w > 18) {
-              ctx.fillStyle = '#ffffff';
+              ctx.fillStyle = TH.stackedLabel;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
               ctx.fillText(String(v), (bar.x + bar.base) / 2, bar.y);
             }
           } else {
-            ctx.fillStyle = '#12305a';
+            ctx.fillStyle = TH.valueLabel;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
             ctx.fillText(v + '건', bar.x + 6, bar.y);
@@ -171,10 +198,10 @@
       ctx.save();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#0d2748';
+      ctx.fillStyle = TH.centerTitle;
       ctx.font = '800 22px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
       ctx.fillText(total + '건', arc.x, arc.y - 6);
-      ctx.fillStyle = '#66758c';
+      ctx.fillStyle = TH.centerSub;
       ctx.font = '600 11px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
       ctx.fillText('총 로그', arc.x, arc.y + 13);
       ctx.restore();
@@ -208,7 +235,7 @@
     }
     Chart.defaults.font.family = '"Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
     Chart.defaults.font.size = 11.5;
-    Chart.defaults.color = '#3c4c64';
+    Chart.defaults.color = TH.tick;
     Chart.defaults.animation = { duration: 500 };
 
     // ① 노트 11건 분야별 적합도 (stacked horizontal bar)
@@ -232,13 +259,13 @@
           maintainAspectRatio: false,
           layout: { padding: { right: 4, left: 0, top: 0, bottom: 0 } },
           scales: {
-            x: { stacked: true, beginAtZero: true, suggestedMax: 4, ticks: { stepSize: 1, color: '#66758c' }, grid: { color: '#edf1f7' }, border: { display: false } },
-            y: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: '#142238', font: { size: 11.5, weight: '600' } } }
+            x: { stacked: true, beginAtZero: true, suggestedMax: 4, ticks: { stepSize: 1, color: TH.tick }, grid: { color: TH.grid }, border: { display: false } },
+            y: { stacked: true, grid: { display: false }, border: { display: false }, ticks: { color: TH.label, font: { size: 11.5, weight: '600' } } }
           },
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0d2748', padding: 10, cornerRadius: 8, displayColors: true,
+              backgroundColor: TH.tooltipBg, padding: 10, cornerRadius: 8, displayColors: true,
               callbacks: {
                 label: function (c) { return ' ' + c.dataset.label + ' ' + c.parsed.x + '건'; },
                 footer: function (items) {
@@ -269,7 +296,7 @@
         type: 'doughnut',
         data: {
           labels: logFitKeys.map(function (k) { return FIT_LOG_MARK[k] + ' ' + k; }),
-          datasets: [{ data: logFitCounts, backgroundColor: logFitColors, borderColor: '#ffffff', borderWidth: 2, hoverOffset: 4 }]
+          datasets: [{ data: logFitCounts, backgroundColor: logFitColors, borderColor: TH.doughnutBorder, borderWidth: 2, hoverOffset: 4 }]
         },
         options: {
           responsive: true,
@@ -279,7 +306,7 @@
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0d2748', padding: 10, cornerRadius: 8,
+              backgroundColor: TH.tooltipBg, padding: 10, cornerRadius: 8,
               callbacks: {
                 label: function (c) {
                   var pct = logFitTotal ? Math.round(c.parsed * 100 / logFitTotal) : 0;
@@ -300,14 +327,7 @@
     // ②-b 단톡방 과제 분류 (horizontal bar)
     var catCanvas = document.getElementById('chartLogCat');
     var catCounts = D.categories.map(function (c) { return D.logs.filter(function (l) { return l.category === c.name; }).length; });
-    var catColors = D.categories.map(function (c) {
-      if (c.name.indexOf('내부 교육') >= 0) return COLORS.gray;
-      if (c.name.indexOf('홍보') >= 0) return COLORS.orange;
-      if (c.name.indexOf('대시보드') >= 0) return COLORS.navy;
-      if (c.name.indexOf('정보 추출') >= 0) return COLORS.blue;
-      if (c.name.indexOf('데이터 분석') >= 0) return COLORS.blue2;
-      return COLORS.blue3;
-    });
+    var catColors = logCatColors();
     if (catCanvas) {
       charts.push(new Chart(catCanvas.getContext('2d'), {
         type: 'bar',
@@ -321,13 +341,13 @@
           maintainAspectRatio: false,
           layout: { padding: { right: 26 } },
           scales: {
-            x: { beginAtZero: true, grace: '14%', ticks: { stepSize: 3, color: '#66758c' }, grid: { color: '#edf1f7' }, border: { display: false } },
-            y: { grid: { display: false }, border: { display: false }, ticks: { color: '#142238', font: { size: 11, weight: '600' }, autoSkip: false } }
+            x: { beginAtZero: true, grace: '14%', ticks: { stepSize: 3, color: TH.tick }, grid: { color: TH.grid }, border: { display: false } },
+            y: { grid: { display: false }, border: { display: false }, ticks: { color: TH.label, font: { size: 11, weight: '600' }, autoSkip: false } }
           },
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: '#0d2748', padding: 10, cornerRadius: 8,
+              backgroundColor: TH.tooltipBg, padding: 10, cornerRadius: 8,
               callbacks: { label: function (c) { return ' ' + c.parsed.x + '건'; } }
             }
           }
@@ -335,6 +355,36 @@
         plugins: [valueLabels]
       }));
     }
+  }
+
+  /* ---------------- Chart theme switching ---------------- */
+  function applyChartTheme() {
+    TH = chartTheme();
+    if (!window.Chart) return;
+    Chart.defaults.color = TH.tick;
+    charts.forEach(function (c) {
+      var o = c.options || {};
+      if (o.scales) {
+        ['x', 'y'].forEach(function (k) {
+          var s = o.scales[k];
+          if (!s) return;
+          if (s.ticks) s.ticks.color = (k === 'y') ? TH.label : TH.tick;
+          if (s.grid && s.grid.display !== false) s.grid.color = TH.grid;
+        });
+      }
+      if (o.plugins && o.plugins.tooltip) o.plugins.tooltip.backgroundColor = TH.tooltipBg;
+      if (c.config.type === 'doughnut') {
+        c.data.datasets.forEach(function (ds) { ds.borderColor = TH.doughnutBorder; });
+      }
+      if (c.config.type === 'bar' && c.data.datasets[0].label === '건수') {
+        c.data.datasets[0].backgroundColor = logCatColors();
+      }
+      try { c.update('none'); } catch (err) { /* noop */ }
+    });
+  }
+  if (darkQuery) {
+    if (darkQuery.addEventListener) darkQuery.addEventListener('change', applyChartTheme);
+    else if (darkQuery.addListener) darkQuery.addListener(applyChartTheme);
   }
 
   /* ---------------- Overview: fields & points ---------------- */
