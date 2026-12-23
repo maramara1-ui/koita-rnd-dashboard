@@ -158,6 +158,29 @@
     }
   };
 
+  var doughnutCenter = {
+    id: 'doughnutCenter',
+    afterDraw: function (chart) {
+      if (!chart.config || chart.config.type !== 'doughnut') return;
+      var meta = chart.getDatasetMeta(0);
+      if (!meta || !meta.data || !meta.data[0]) return;
+      var arc = meta.data[0];
+      var ctx = chart.ctx;
+      var total = 0;
+      chart.data.datasets[0].data.forEach(function (v) { total += v; });
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#0d2748';
+      ctx.font = '800 22px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText(total + '건', arc.x, arc.y - 6);
+      ctx.fillStyle = '#66758c';
+      ctx.font = '600 11px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText('총 로그', arc.x, arc.y + 13);
+      ctx.restore();
+    }
+  };
+
   function makeLegend(el, items) {
     el.innerHTML = items.map(function (it) {
       return '<span class="legend-item"><span class="legend-label"><span class="legend-dot" style="background:' + it.color + '"></span>' + esc(it.label) + '</span>' +
@@ -191,7 +214,8 @@
     // ① 노트 11건 분야별 적합도 (stacked horizontal bar)
     var notesCanvas = document.getElementById('chartNotesFit');
     if (notesCanvas) {
-      var fieldLabels = D.fields.map(function (f) { return f.name; });
+      var narrow = window.innerWidth < 720;
+      var fieldLabels = D.fields.map(function (f) { return narrow ? f.short : f.name; });
       charts.push(new Chart(notesCanvas.getContext('2d'), {
         type: 'bar',
         data: {
@@ -264,12 +288,13 @@
               }
             }
           }
-        }
+        },
+        plugins: [doughnutCenter]
       }));
     }
     makeLegend($('#legendLogFit'), logFitKeys.map(function (k, i) {
       var pct = logFitTotal ? Math.round(logFitCounts[i] * 100 / logFitTotal) : 0;
-      return { label: FIT_LOG_MARK[k] + ' ' + k, value: logFitCounts[i] + '건 <small>' + pct + '%</small>', color: logFitColors[i] };
+      return { label: FIT_LOG_MARK[k] + ' ' + k, value: logFitCounts[i] + '건 · ' + pct + '%', color: logFitColors[i] };
     }));
 
     // ②-b 단톡방 47건 과제 분류 (horizontal bar)
@@ -287,7 +312,7 @@
       charts.push(new Chart(catCanvas.getContext('2d'), {
         type: 'bar',
         data: {
-          labels: D.categories.map(function (c) { return c.name; }),
+          labels: D.categories.map(function (c) { return narrow ? (c.short || c.name) : c.name; }),
           datasets: [{ label: '건수', data: catCounts, backgroundColor: catColors, borderWidth: 0, borderRadius: 4, barPercentage: 0.7 }]
         },
         options: {
