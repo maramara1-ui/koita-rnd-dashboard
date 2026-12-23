@@ -666,7 +666,7 @@ a { color: inherit; }
 /* ---------- Logs ---------- */
 .log-head {
   display: grid;
-  grid-template-columns: 34px 96px 150px minmax(0, 1fr) 148px 128px 26px;
+  grid-template-columns: 34px 96px 150px minmax(0, 1fr) 320px 26px;
   gap: 10px;
   padding: 0 14px 7px;
   font-size: 11.5px; font-weight: 700; color: var(--muted);
@@ -683,8 +683,8 @@ a { color: inherit; }
 .log-item.is-open { border-color: #b7cdec; box-shadow: var(--shadow); }
 .log-main {
   display: grid;
-  grid-template-columns: 34px 96px 150px minmax(0, 1fr) 148px 128px 26px;
-  grid-template-areas: "no date speaker summary cat fit arrow";
+  grid-template-columns: 34px 96px 150px minmax(0, 1fr) 320px 26px;
+  grid-template-areas: "no date speaker summary tags arrow";
   align-items: center;
   gap: 10px;
   width: 100%;
@@ -699,9 +699,10 @@ a { color: inherit; }
 .log-date { grid-area: date; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .log-speaker { grid-area: speaker; font-size: 12.5px; font-weight: 600; color: var(--text-2); line-height: 1.45; }
 .log-summary { grid-area: summary; font-size: 13px; font-weight: 500; color: var(--text); line-height: 1.55; }
-.log-cat { grid-area: cat; }
-.log-fit { grid-area: fit; }
+.log-tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 5px 6px; align-items: center; min-width: 0; }
+.log-cat, .log-fit { display: inline-flex; align-items: center; min-width: 0; }
 .log-cat .tag { white-space: normal; line-height: 1.45; text-align: left; }
+.log-fit .badge { white-space: normal; text-align: left; line-height: 1.45; }
 .log-arrow {
   grid-area: arrow;
   width: 24px; height: 24px; border-radius: 50%;
@@ -872,15 +873,13 @@ a { color: inherit; }
     grid-template-areas:
       "no date arrow"
       "summary summary summary"
-      "speaker speaker fit"
-      "cat cat cat";
+      "speaker speaker speaker"
+      "tags tags tags";
     gap: 6px 10px;
     align-items: center;
     padding: 12px 13px;
   }
   .log-speaker::before { content: "발언자 · "; color: var(--muted); font-weight: 500; }
-  .log-cat::before { content: "분류 · "; color: var(--muted); font-weight: 500; font-size: 11px; }
-  .log-fit { justify-self: end; }
   .log-arrow { grid-area: arrow; }
   .log-no { grid-area: no; }
   .log-date { grid-area: date; padding-top: 1px; }
@@ -934,7 +933,6 @@ a { color: inherit; }
   .chart-box--donut { height: 190px; }
   .chart-box--hbar { height: 300px; }
   .log-main { grid-template-columns: 28px minmax(0, 1fr) 24px; }
-  .log-fit { justify-self: start; }
   .log-summary { font-size: 13.5px; }
 }
 

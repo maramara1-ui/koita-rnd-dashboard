@@ -518,8 +518,8 @@
         '<span class="log-date">' + esc(l.date) + '</span>' +
         '<span class="log-speaker">' + esc(l.speaker) + '</span>' +
         '<span class="log-summary">' + esc(l.summary) + '</span>' +
-        '<span class="log-cat"><span class="tag">' + esc(l.category) + '</span></span>' +
-        '<span class="log-fit"><span class="badge ' + fitCls + '">' + esc(mark + ' ' + l.fitShort) + '</span></span>' +
+        '<span class="log-tags"><span class="log-cat"><span class="tag">' + esc(l.category) + '</span></span>' +
+        '<span class="log-fit"><span class="badge ' + fitCls + '">' + esc(mark + ' ' + l.fitShort) + '</span></span></span>' +
         '<span class="log-arrow" aria-hidden="true">' + CHEVRON + '</span>' +
       '</button>' +
       '<div class="log-detail" id="log-detail-' + l.no + '" hidden>' + detail + '</div>' +
