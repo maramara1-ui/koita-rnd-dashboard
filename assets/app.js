@@ -77,9 +77,12 @@
   var candMid = D.candidates.filter(function (c) { return c.fit === '보통'; }).length;
   var logRnd = D.logs.filter(function (l) { return l.fitShort === 'R&D 인정 유력'; }).length;
 
+  var proposalCount = (D.proposals || []).length;
+
   var KPIS = [
     { label: '기존 연구노트', value: String(D.notes.length), unit: '건', sub: '2026-06-15 ~ 12-11 · 증빙 95건', tab: 'notes', accent: '#1d5bd7' },
-    { label: 'R&D 인정 유력 (단톡방)', value: String(logRnd), unit: '건', sub: 'AI 단톡방 로그 ' + D.logs.length + '건 중', tab: 'logs', accent: '#157a5a', logFit: 'R&D 인정 유력' },
+    { label: '신규 R&D 제안', value: String(proposalCount), unit: '건', sub: '신규 제안 · 검토 중 · 유형 R&D 인정 유력 후보', tab: 'overview', accent: '#1550b8' },
+    { label: 'R&D 인정 유력 (로그·제안)', value: String(logRnd), unit: '건', sub: 'AI 단톡방·신규 제안 로그 ' + D.logs.length + '건 중', tab: 'logs', accent: '#157a5a', logFit: 'R&D 인정 유력' },
     { label: '누락 R&D 후보', value: String(D.candidates.length), unit: '건', sub: '높음 ' + candHigh + ' · 보통 ' + candMid, tab: 'candidates', accent: '#b45309' },
     { label: '적합도 보완필요 (숏폼)', value: String(lowNotes), unit: '건', sub: '숏폼 홍보영상 노트 4건', tab: 'notes', accent: '#b4362b', noteFit: '보완필요' },
     { label: '다음 법정의무', value: '2027-04', unit: '활동조사', sub: '온라인 연구개발활동조사 · 매년 4월경', tab: 'schedule', accent: '#123a6b', isText: true }
@@ -101,6 +104,7 @@
     if (k.noteFit) { noteState.fit = k.noteFit; renderNoteChips(); renderNotes(); }
     if (k.logFit) { logState.fit = k.logFit; renderLogChips(); renderLogs(); }
     switchTab(k.tab);
+    if (k.tab === 'overview') { var pb = document.getElementById('proposalHead'); if (pb) pb.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
@@ -203,7 +207,7 @@
       ctx.fillText(total + '건', arc.x, arc.y - 6);
       ctx.fillStyle = TH.centerSub;
       ctx.font = '600 11px "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif';
-      ctx.fillText('총 로그', arc.x, arc.y + 13);
+      ctx.fillText('총 로그·제안', arc.x, arc.y + 13);
       ctx.restore();
     }
   };
@@ -418,6 +422,35 @@
     }).join('');
   }
 
+  function renderProposals() {
+    var el = $('#proposalList');
+    if (!el || !D.proposals) return;
+    el.innerHTML = D.proposals.map(function (p) {
+      var metrics = (p.metrics || []).map(function (m) {
+        return '<div class="proposal-metric">' +
+          '<span class="pm-no">' + esc(m.no) + '</span>' +
+          '<div class="pm-name">' + esc(m.name) + '</div>' +
+          '<p class="pm-how">' + esc(m.how) + '</p>' +
+          '<div class="pm-target">목표 가설 · ' + esc(m.target) + '</div>' +
+        '</div>';
+      }).join('');
+      return '<article class="proposal-card">' +
+        '<div class="proposal-top">' +
+          '<span class="proposal-id">' + esc(p.id) + '</span>' +
+          '<span class="badge badge--blue">' + esc(p.status) + '</span>' +
+          '<span class="badge badge--high">' + esc(p.type) + '</span>' +
+          '<span class="proposal-date">' + esc(p.date) + ' 제안 · ' + esc(p.category) + '</span>' +
+        '</div>' +
+        '<h4 class="proposal-title">' + esc(p.title) + '</h4>' +
+        '<div class="proposal-meta"><span><b>주관</b> ' + esc(p.owner) + '</span><span><b>기간(안)</b> ' + esc(p.period) + '</span></div>' +
+        '<p class="proposal-bg"><b>배경</b> ' + esc(p.background) + '</p>' +
+        '<div class="proposal-metrics">' + metrics + '</div>' +
+        '<p class="proposal-steps"><b>단계</b> ' + esc(p.steps) + '</p>' +
+        '<p class="proposal-note">※ ' + esc(p.note) + '</p>' +
+      '</article>';
+    }).join('');
+  }
+
   function renderPoints() {
     var el = $('#pointsList');
     if (!el) return;
@@ -556,7 +589,14 @@
   function logItemHTML(l) {
     var fitCls = FIT_LOG_CLASS[l.fitShort] || 'badge--gray';
     var mark = FIT_LOG_MARK[l.fitShort] || '';
-    var detail = '<div class="log-detail-field"><h4>연구노트 반영 여부</h4><p><span class="badge ' + noteRefClass(l.noteRef) + '">' + esc(l.noteRef) + '</span></p></div>' +
+    var detail = '';
+    if (l.status || l.type) {
+      detail += '<div class="log-detail-field log-detail-field--full"><h4>제안 상태 · 유형</h4><p>' +
+        (l.status ? '<span class="badge badge--blue">' + esc(l.status) + '</span> ' : '') +
+        (l.type ? '<span class="badge badge--high">' + esc(l.type) + '</span> ' : '') +
+        (l.source ? '<span class="tag">' + esc(l.source) + '</span>' : '') + '</p></div>';
+    }
+    detail += '<div class="log-detail-field"><h4>연구노트 반영 여부</h4><p><span class="badge ' + noteRefClass(l.noteRef) + '">' + esc(l.noteRef) + '</span></p></div>' +
       '<div class="log-detail-field"><h4>기술성 검토 (R&amp;D 관점)</h4><p>' + esc(l.review) + '</p></div>' +
       '<div class="log-detail-field"><h4>산출물·링크</h4><p>' + esc(l.output) + '</p></div>';
     if (l.remark) {
@@ -569,6 +609,7 @@
         '<span class="log-speaker">' + esc(l.speaker) + '</span>' +
         '<span class="log-summary">' + esc(l.summary) + '</span>' +
         '<span class="log-tags"><span class="log-cat"><span class="tag">' + esc(l.category) + '</span></span>' +
+        (l.status ? '<span class="log-status"><span class="badge badge--blue">' + esc(l.status) + '</span></span>' : '') +
         '<span class="log-fit"><span class="badge ' + fitCls + '">' + esc(mark + ' ' + l.fitShort) + '</span></span></span>' +
         '<span class="log-arrow" aria-hidden="true">' + CHEVRON + '</span>' +
       '</button>' +
@@ -733,6 +774,7 @@
   /* ---------------- init ---------------- */
   renderFields();
   renderPoints();
+  renderProposals();
   renderNoteChips();
   renderNotes();
   renderLogChips();
